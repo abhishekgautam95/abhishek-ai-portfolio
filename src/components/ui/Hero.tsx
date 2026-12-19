@@ -13,6 +13,7 @@ import {
   Zap,
 } from "lucide-react";
 import { CATEGORIES, PROFILE, type ProjectCategory } from "@/data/profile";
+import { MagneticHover, SpotlightCard } from "@/components/ui/InteractiveMotion";
 
 interface HeroProps {
   activeCategory: ProjectCategory;
@@ -334,8 +335,14 @@ function RustIntroCard({
         <PythonBadgeIcon />
       </FloatingCornerBadge>
 
-      {/* Balanced card with 1px purple-to-emerald gradient border */}
-      <div className="w-full rounded-2xl bg-gradient-to-br from-[#9945ff]/65 via-[#00d1ff]/30 to-[#14f195]/65 p-[1px] shadow-[0_24px_60px_-24px_rgba(153,69,255,0.35),0_12px_36px_-20px_rgba(20,241,149,0.28)]">
+      {/* Balanced card with 1px purple-to-emerald gradient border + Spotlight 3D Tilt */}
+      <SpotlightCard
+        tilt
+        maxTilt={2.5}
+        spotlightColor="rgba(0, 209, 255, 0.14)"
+        secondaryColor="rgba(153, 69, 255, 0.12)"
+        className="w-full rounded-2xl border-0 bg-gradient-to-br from-[#9945ff]/65 via-[#00d1ff]/30 to-[#14f195]/65 p-[1px] shadow-[0_24px_60px_-24px_rgba(153,69,255,0.35),0_12px_36px_-20px_rgba(20,241,149,0.28)]"
+      >
         <div className="flex min-h-[448px] w-full flex-col rounded-[15px] bg-[#06080f]/88 backdrop-blur-md">
           {/* Minimal window bar with clean clearance under top corner badges */}
           <div className="flex shrink-0 items-center justify-between border-b border-white/[0.08] px-6 pt-7 pb-3">
@@ -400,7 +407,7 @@ function RustIntroCard({
             </pre>
           </div>
         </div>
-      </div>
+      </SpotlightCard>
     </motion.div>
   );
 }
@@ -475,34 +482,40 @@ export function Hero({
                 const meta = CATEGORIES.find((c) => c.id === catId)!;
                 const isActive = activeCategory === catId;
                 return (
-                  <button
+                  <MagneticHover
                     key={catId}
-                    type="button"
-                    onClick={() => handleDomainClick(catId)}
-                    aria-pressed={isActive}
-                    className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-medium transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14f195] ${
-                      isActive
-                        ? "border-transparent text-black shadow-sm"
-                        : "border-white/12 bg-[#06080f]/80 text-slate-200 hover:border-white/30 hover:bg-white/[0.08] backdrop-blur-md"
-                    }`}
-                    style={
-                      isActive
-                        ? {
-                            backgroundColor: meta.accentHex,
-                            boxShadow: `0 0 26px ${meta.accentHex}55`,
-                          }
-                        : undefined
-                    }
+                    strength={8}
+                    glowColor={`${meta.accentHex}70`}
+                    className="rounded-full"
                   >
-                    <span
-                      className="h-1.5 w-1.5 rounded-full"
-                      style={{
-                        backgroundColor: isActive ? "#000000" : meta.accentHex,
-                      }}
-                      aria-hidden="true"
-                    />
-                    {meta.shortLabel}
-                  </button>
+                    <button
+                      type="button"
+                      onClick={() => handleDomainClick(catId)}
+                      aria-pressed={isActive}
+                      className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-medium transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14f195] ${
+                        isActive
+                          ? "border-transparent text-black shadow-sm"
+                          : "border-white/12 bg-[#06080f]/80 text-slate-200 hover:border-white/30 hover:bg-white/[0.08] backdrop-blur-md"
+                      }`}
+                      style={
+                        isActive
+                          ? {
+                              backgroundColor: meta.accentHex,
+                              boxShadow: `0 0 26px ${meta.accentHex}55`,
+                            }
+                          : undefined
+                      }
+                    >
+                      <span
+                        className="h-1.5 w-1.5 rounded-full"
+                        style={{
+                          backgroundColor: isActive ? "#000000" : meta.accentHex,
+                        }}
+                        aria-hidden="true"
+                      />
+                      {meta.shortLabel}
+                    </button>
+                  </MagneticHover>
                 );
               })}
             </div>
@@ -510,31 +523,52 @@ export function Hero({
 
           {/* Primary CTAs */}
           <div className="mt-9 flex flex-wrap items-center gap-3.5">
-            <a
-              href="#projects"
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#9945ff] via-[#00d1ff] to-[#14f195] px-6 py-3 text-sm font-semibold text-black transition-transform hover:scale-[1.03] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-white shadow-[0_0_32px_rgba(20,241,149,0.28)]"
+            <MagneticHover
+              shimmer
+              strength={12}
+              glowColor="rgba(20, 241, 149, 0.55)"
+              className="rounded-full"
             >
-              <span>Explore Systems</span>
-              <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
-            </a>
+              <a
+                href="#projects"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#9945ff] via-[#00d1ff] to-[#14f195] px-6 py-3 text-sm font-semibold text-black transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-white shadow-[0_0_32px_rgba(20,241,149,0.28)]"
+              >
+                <span>Explore Systems</span>
+                <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </MagneticHover>
 
-            <a
-              href={PROFILE.socials.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#06080f]/85 px-6 py-3 text-sm font-medium text-white backdrop-blur-md transition-colors hover:border-[#14f195]/50 hover:bg-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14f195]"
+            <MagneticHover
+              shimmer
+              strength={10}
+              glowColor="rgba(153, 69, 255, 0.5)"
+              className="rounded-full"
             >
-              <span>GitHub</span>
-              <ArrowUpRight className="h-4 w-4 text-slate-400" aria-hidden="true" />
-            </a>
+              <a
+                href={PROFILE.socials.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#06080f]/85 px-6 py-3 text-sm font-medium text-white backdrop-blur-md transition-colors hover:border-[#14f195]/50 hover:bg-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14f195]"
+              >
+                <span>GitHub</span>
+                <ArrowUpRight className="h-4 w-4 text-slate-400" aria-hidden="true" />
+              </a>
+            </MagneticHover>
 
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-black/50 px-6 py-3 text-sm font-medium text-slate-300 backdrop-blur-md transition-colors hover:border-white/25 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14f195]"
+            <MagneticHover
+              shimmer
+              strength={10}
+              glowColor="rgba(0, 209, 255, 0.45)"
+              className="rounded-full"
             >
-              <Mail className="h-4 w-4 text-slate-400" aria-hidden="true" />
-              <span>Contact</span>
-            </a>
+              <a
+                href="#contact"
+                className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-black/50 px-6 py-3 text-sm font-medium text-slate-300 backdrop-blur-md transition-colors hover:border-white/25 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14f195]"
+              >
+                <Mail className="h-4 w-4 text-slate-400" aria-hidden="true" />
+                <span>Contact</span>
+              </a>
+            </MagneticHover>
           </div>
         </motion.div>
 
@@ -555,7 +589,13 @@ export function Hero({
         aria-label="Live engineering telemetry"
         className="mt-14 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4"
       >
-        <div className="neon-border-card p-4 sm:p-5">
+        <SpotlightCard
+          tilt
+          maxTilt={4}
+          spotlightColor="rgba(20, 241, 149, 0.16)"
+          secondaryColor="rgba(153, 69, 255, 0.10)"
+          className="p-4 sm:p-5"
+        >
           <div className="flex items-center justify-between text-slate-400">
             <span className="font-mono text-[10px] uppercase tracking-[0.16em]">
               GitHub Repos
@@ -572,9 +612,15 @@ export function Hero({
           <p className="mt-1 font-mono text-[11px] text-slate-400">
             {repoCount ? "Live synced · @abhishekgautam95" : "Curated portfolio snapshot"}
           </p>
-        </div>
+        </SpotlightCard>
 
-        <div className="neon-border-card p-4 sm:p-5">
+        <SpotlightCard
+          tilt
+          maxTilt={4}
+          spotlightColor="rgba(153, 69, 255, 0.18)"
+          secondaryColor="rgba(0, 209, 255, 0.10)"
+          className="p-4 sm:p-5"
+        >
           <div className="flex items-center justify-between text-slate-400">
             <span className="font-mono text-[10px] uppercase tracking-[0.16em]">
               Shipped Systems
@@ -587,9 +633,15 @@ export function Hero({
           <p className="mt-1 font-mono text-[11px] text-slate-400">
             AI Agents, Solana &amp; EdTech
           </p>
-        </div>
+        </SpotlightCard>
 
-        <div className="neon-border-card p-4 sm:p-5">
+        <SpotlightCard
+          tilt
+          maxTilt={4}
+          spotlightColor="rgba(0, 209, 255, 0.18)"
+          secondaryColor="rgba(153, 69, 255, 0.10)"
+          className="p-4 sm:p-5"
+        >
           <div className="flex items-center justify-between text-slate-400">
             <span className="font-mono text-[10px] uppercase tracking-[0.16em]">
               Voice AI Latency
@@ -602,9 +654,15 @@ export function Hero({
           <p className="mt-1 font-mono text-[11px] text-slate-400">
             Streaming pipeline · VoxiaAI
           </p>
-        </div>
+        </SpotlightCard>
 
-        <div className="neon-border-card p-4 sm:p-5">
+        <SpotlightCard
+          tilt
+          maxTilt={4}
+          spotlightColor="rgba(20, 241, 149, 0.16)"
+          secondaryColor="rgba(0, 209, 255, 0.10)"
+          className="p-4 sm:p-5"
+        >
           <div className="flex items-center justify-between text-slate-400">
             <span className="font-mono text-[10px] uppercase tracking-[0.16em]">
               Assistant Core
@@ -618,7 +676,7 @@ export function Hero({
           <p className="mt-1 font-mono text-[11px] text-slate-400">
             Gemini 3.5 Flash-Lite
           </p>
-        </div>
+        </SpotlightCard>
       </motion.div>
     </section>
   );

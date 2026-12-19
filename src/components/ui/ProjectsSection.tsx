@@ -14,6 +14,7 @@ import {
   type ProjectCategory,
   type ProjectItem,
 } from "@/data/profile";
+import { MagneticHover, SpotlightCard } from "@/components/ui/InteractiveMotion";
 
 interface ProjectsSectionProps {
   projects: ProjectItem[];
@@ -141,36 +142,42 @@ export function ProjectsSection({
             ).length;
 
             return (
-              <button
+              <MagneticHover
                 key={category.id}
-                role="tab"
-                type="button"
-                aria-selected={isActive}
-                onClick={() => onSelectCategory(category.id)}
-                className={`relative rounded-xl px-3.5 py-2 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14f195] ${
-                  isActive ? "text-black" : "text-slate-400 hover:text-white"
-                }`}
+                strength={6}
+                glowColor={`${category.accentHex}55`}
+                className="rounded-xl"
               >
-                {isActive && (
-                  <motion.span
-                    layoutId="activeProjectTab"
-                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                    className="absolute inset-0 rounded-xl"
-                    style={{ backgroundColor: category.accentHex }}
-                    aria-hidden="true"
-                  />
-                )}
-                <span className="relative z-10 inline-flex items-center gap-1.5">
-                  <span>{category.shortLabel}</span>
-                  <span
-                    className={`font-mono text-[10px] ${
-                      isActive ? "text-black/70" : "text-slate-500"
-                    }`}
-                  >
-                    {count}
+                <button
+                  role="tab"
+                  type="button"
+                  aria-selected={isActive}
+                  onClick={() => onSelectCategory(category.id)}
+                  className={`relative rounded-xl px-3.5 py-2 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14f195] ${
+                    isActive ? "text-black" : "text-slate-400 hover:text-white"
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="activeProjectTab"
+                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-xl"
+                      style={{ backgroundColor: category.accentHex }}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className="relative z-10 inline-flex items-center gap-1.5">
+                    <span>{category.shortLabel}</span>
+                    <span
+                      className={`font-mono text-[10px] ${
+                        isActive ? "text-black/70" : "text-slate-500"
+                      }`}
+                    >
+                      {count}
+                    </span>
                   </span>
-                </span>
-              </button>
+                </button>
+              </MagneticHover>
             );
           })}
         </div>
@@ -206,135 +213,154 @@ export function ProjectsSection({
                   delay: Math.min(index * 0.04, 0.2),
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className={`neon-border-card group flex h-full flex-col overflow-hidden ${spanClass} ${
-                  isFlagship ? "p-7 sm:p-8" : "p-6"
-                }`}
+                className={spanClass}
               >
-                {/* Flagship subtle neon corner glow */}
-                {isFlagship && (
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -top-20 -right-20 h-52 w-52 rounded-full opacity-20 blur-3xl transition-opacity duration-500 group-hover:opacity-35"
-                    style={{
-                      background:
-                        project.id === "voxiaai"
-                          ? "radial-gradient(circle, #00d1ff, #9945ff)"
-                          : "radial-gradient(circle, #14f195, #9945ff)",
-                    }}
-                  />
-                )}
+                <SpotlightCard
+                  tilt
+                  maxTilt={3}
+                  spotlightColor={`${meta.accentHex}29`}
+                  secondaryColor={`${meta.secondaryHex}1c`}
+                  className={`group h-full ${isFlagship ? "p-7 sm:p-8" : "p-6"}`}
+                  contentClassName="relative z-[2] flex h-full flex-col"
+                >
+                  {/* Flagship subtle neon corner glow */}
+                  {isFlagship && (
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -top-20 -right-20 h-52 w-52 rounded-full opacity-20 blur-3xl transition-opacity duration-500 group-hover:opacity-35"
+                      style={{
+                        background:
+                          project.id === "voxiaai"
+                            ? "radial-gradient(circle, #00d1ff, #9945ff)"
+                            : "radial-gradient(circle, #14f195, #9945ff)",
+                      }}
+                    />
+                  )}
 
-                {/* Card top bar */}
-                <div className="relative flex items-start justify-between gap-3">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span
-                      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] ${meta.pillClass}`}
-                    >
+                  {/* Card top bar */}
+                  <div className="relative flex items-start justify-between gap-3">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span
-                        className={`h-1.5 w-1.5 rounded-full ${meta.dotClass}`}
-                        aria-hidden="true"
-                      />
-                      {meta.shortLabel}
-                    </span>
-
-                    {isFlagship && (
-                      <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.05] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-white">
-                        <Sparkles
-                          className="h-2.5 w-2.5 text-[#14f195]"
+                        className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] ${meta.pillClass}`}
+                      >
+                        <span
+                          className={`h-1.5 w-1.5 rounded-full ${meta.dotClass}`}
                           aria-hidden="true"
                         />
-                        Flagship
+                        {meta.shortLabel}
                       </span>
-                    )}
+
+                      {isFlagship && (
+                        <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.05] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-white">
+                          <Sparkles
+                            className="h-2.5 w-2.5 text-[#14f195]"
+                            aria-hidden="true"
+                          />
+                          Flagship
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="flex items-center gap-2 text-xs text-slate-400">
+                      {typeof project.stars === "number" && (
+                        <span
+                          className="inline-flex items-center gap-1 font-mono text-[11px] text-slate-300"
+                          title="GitHub stars"
+                        >
+                          <Star className="h-3 w-3 text-[#14f195]" aria-hidden="true" />
+                          {project.stars}
+                        </span>
+                      )}
+                      {project.language && (
+                        <span className="font-mono text-[11px] text-slate-500">
+                          {project.language}
+                        </span>
+                      )}
+                    </div>
                   </div>
 
-                  <div className="flex items-center gap-2 text-xs text-slate-400">
-                    {typeof project.stars === "number" && (
-                      <span
-                        className="inline-flex items-center gap-1 font-mono text-[11px] text-slate-300"
-                        title="GitHub stars"
+                  {/* Title & description */}
+                  <div className="relative mt-5 flex-1">
+                    <h3
+                      className={`font-semibold tracking-tight text-white transition-colors group-hover:text-[#14f195] ${
+                        isFlagship ? "text-2xl sm:text-[1.65rem]" : "text-lg"
+                      }`}
+                    >
+                      {project.title}
+                    </h3>
+                    <p className="mt-1.5 font-mono text-xs text-slate-400">
+                      {project.tagline}
+                    </p>
+                    <p
+                      className={`mt-3.5 leading-relaxed text-slate-300/80 ${
+                        isFlagship ? "text-sm sm:text-[0.95rem] max-w-xl" : "text-sm"
+                      }`}
+                    >
+                      {project.description}
+                    </p>
+                  </div>
+
+                  {/* Tags */}
+                  <ul
+                    aria-label={`${project.title} technologies`}
+                    className="relative mt-5 flex flex-wrap gap-1.5"
+                  >
+                    {project.tags.slice(0, 4).map((tag) => (
+                      <li
+                        key={tag}
+                        className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-0.5 font-mono text-[11px] text-slate-300"
                       >
-                        <Star className="h-3 w-3 text-[#14f195]" aria-hidden="true" />
-                        {project.stars}
-                      </span>
-                    )}
-                    {project.language && (
-                      <span className="font-mono text-[11px] text-slate-500">
-                        {project.language}
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* Actions */}
+                  <div className="relative mt-6 flex items-center justify-between border-t border-white/[0.08] pt-4 text-xs">
+                    <MagneticHover
+                      strength={6}
+                      glowColor="rgba(20, 241, 149, 0.45)"
+                      className="rounded-lg"
+                    >
+                      <a
+                        href={project.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 font-medium text-slate-100 transition-colors hover:text-[#14f195] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14f195]"
+                      >
+                        <FolderGit2 className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+                        <span>Source Code</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    </MagneticHover>
+
+                    {project.homepageUrl ? (
+                      <MagneticHover
+                        strength={6}
+                        glowColor="rgba(0, 209, 255, 0.45)"
+                        className="rounded-lg"
+                      >
+                        <a
+                          href={project.homepageUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 font-medium text-slate-200 transition-colors hover:text-[#00d1ff] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00d1ff]"
+                        >
+                          <span
+                            className="h-1.5 w-1.5 rounded-full bg-[#14f195] shadow-[0_0_8px_#14f195]"
+                            aria-hidden="true"
+                          />
+                          <span>Live Demo</span>
+                          <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                        </a>
+                      </MagneticHover>
+                    ) : (
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
+                        {formatUpdatedDate(project.updatedAt) ?? project.status ?? "Active"}
                       </span>
                     )}
                   </div>
-                </div>
-
-                {/* Title & description */}
-                <div className="relative mt-5 flex-1">
-                  <h3
-                    className={`font-semibold tracking-tight text-white transition-colors group-hover:text-[#14f195] ${
-                      isFlagship ? "text-2xl sm:text-[1.65rem]" : "text-lg"
-                    }`}
-                  >
-                    {project.title}
-                  </h3>
-                  <p className="mt-1.5 font-mono text-xs text-slate-400">
-                    {project.tagline}
-                  </p>
-                  <p
-                    className={`mt-3.5 leading-relaxed text-slate-300/80 ${
-                      isFlagship ? "text-sm sm:text-[0.95rem] max-w-xl" : "text-sm"
-                    }`}
-                  >
-                    {project.description}
-                  </p>
-                </div>
-
-                {/* Tags */}
-                <ul
-                  aria-label={`${project.title} technologies`}
-                  className="relative mt-5 flex flex-wrap gap-1.5"
-                >
-                  {project.tags.slice(0, 4).map((tag) => (
-                    <li
-                      key={tag}
-                      className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-0.5 font-mono text-[11px] text-slate-300"
-                    >
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
-
-                {/* Actions */}
-                <div className="relative mt-6 flex items-center justify-between border-t border-white/[0.08] pt-4 text-xs">
-                  <a
-                    href={project.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 font-medium text-slate-100 transition-colors hover:text-[#14f195] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14f195] rounded-sm"
-                  >
-                    <FolderGit2 className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
-                    <span>Source Code</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
-
-                  {project.homepageUrl ? (
-                    <a
-                      href={project.homepageUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 font-medium text-slate-200 transition-colors hover:text-[#00d1ff] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00d1ff] rounded-sm"
-                    >
-                      <span
-                        className="h-1.5 w-1.5 rounded-full bg-[#14f195] shadow-[0_0_8px_#14f195]"
-                        aria-hidden="true"
-                      />
-                      <span>Live Demo</span>
-                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                    </a>
-                  ) : (
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
-                      {formatUpdatedDate(project.updatedAt) ?? project.status ?? "Active"}
-                    </span>
-                  )}
-                </div>
+                </SpotlightCard>
               </motion.article>
             );
           })}
@@ -342,11 +368,11 @@ export function ProjectsSection({
       </motion.div>
 
       {orderedProjects.length === 0 && (
-        <div className="neon-border-card mt-10 p-10 text-center">
+        <SpotlightCard tilt={false} className="mt-10 p-10 text-center">
           <p className="text-sm text-slate-400">
             No projects match this filter yet.
           </p>
-        </div>
+        </SpotlightCard>
       )}
     </section>
   );

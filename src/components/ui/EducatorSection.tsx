@@ -13,6 +13,7 @@ import {
   Terminal,
 } from "lucide-react";
 import { PROFILE } from "@/data/profile";
+import { MagneticHover, SpotlightCard } from "@/components/ui/InteractiveMotion";
 
 export function EducatorSection() {
   const [activeTrackIndex, setActiveTrackIndex] = useState(0);
@@ -99,37 +100,43 @@ export function EducatorSection() {
                 idx === 0 ? "#00d1ff" : idx === 1 ? "#14f195" : "#9945ff";
 
               return (
-                <article
+                <SpotlightCard
                   key={pillar.title}
-                  className="neon-border-card p-5"
+                  tilt
+                  maxTilt={3}
+                  spotlightColor={`${accent}26`}
+                  secondaryColor="rgba(153, 69, 255, 0.12)"
+                  className="p-5"
                 >
-                  <div className="flex items-start gap-3.5">
-                    <span
-                      className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/12 bg-white/[0.04]"
-                      aria-hidden="true"
-                    >
-                      <Icon className="h-4 w-4" style={{ color: accent }} />
-                    </span>
-                    <div>
-                      <h3 className="text-sm font-semibold text-white">
-                        {pillar.title}
-                      </h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-slate-400">
-                        {pillar.description}
-                      </p>
-                      <div className="mt-3 flex flex-wrap gap-1.5">
-                        {pillar.topics.map((topic) => (
-                          <span
-                            key={topic}
-                            className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 font-mono text-[10px] text-slate-300"
-                          >
-                            {topic}
-                          </span>
-                        ))}
+                  <article>
+                    <div className="flex items-start gap-3.5">
+                      <span
+                        className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/12 bg-white/[0.04]"
+                        aria-hidden="true"
+                      >
+                        <Icon className="h-4 w-4" style={{ color: accent }} />
+                      </span>
+                      <div>
+                        <h3 className="text-sm font-semibold text-white">
+                          {pillar.title}
+                        </h3>
+                        <p className="mt-1.5 text-sm leading-relaxed text-slate-400">
+                          {pillar.description}
+                        </p>
+                        <div className="mt-3 flex flex-wrap gap-1.5">
+                          {pillar.topics.map((topic) => (
+                            <span
+                              key={topic}
+                              className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 font-mono text-[10px] text-slate-300"
+                            >
+                              {topic}
+                            </span>
+                          ))}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </article>
+                  </article>
+                </SpotlightCard>
               );
             })}
           </div>
@@ -144,7 +151,7 @@ export function EducatorSection() {
           className="flex flex-col gap-6 lg:col-span-7"
         >
           {/* Developer Playground */}
-          <div className="neon-border-card overflow-hidden">
+          <SpotlightCard tilt={false} className="overflow-hidden">
             {/* Terminal Chrome Header */}
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] bg-black/55 px-5 py-3.5">
               <div className="flex items-center gap-2.5 font-mono text-xs text-slate-200">
@@ -170,35 +177,42 @@ export function EducatorSection() {
               {PROFILE.playgroundTracks.map((track, index) => {
                 const isActive = index === activeTrackIndex;
                 return (
-                  <button
+                  <MagneticHover
                     key={track.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => handleSelectTrack(index)}
-                    className={`relative rounded-xl border px-3 py-2 text-left font-mono text-[11px] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14f195] ${
-                      isActive
-                        ? "text-white bg-white/[0.06]"
-                        : "border-transparent text-slate-400 hover:bg-white/[0.03] hover:text-slate-200"
-                    }`}
-                    style={
-                      isActive
-                        ? {
-                            borderColor: `${track.accentHex}66`,
-                            boxShadow: `inset 0 0 18px ${track.accentHex}16`,
-                          }
-                        : undefined
-                    }
+                    strength={6}
+                    glowColor={`${track.accentHex}55`}
+                    className="w-full rounded-xl"
+                    contentClassName="relative z-[1] flex w-full"
                   >
-                    <span className="flex items-center gap-2">
-                      <span
-                        className="h-1.5 w-1.5 shrink-0 rounded-full"
-                        style={{ backgroundColor: track.accentHex }}
-                        aria-hidden="true"
-                      />
-                      <span className="truncate">{track.label}</span>
-                    </span>
-                  </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => handleSelectTrack(index)}
+                      className={`relative w-full rounded-xl border px-3 py-2 text-left font-mono text-[11px] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14f195] ${
+                        isActive
+                          ? "text-white bg-white/[0.06]"
+                          : "border-transparent text-slate-400 hover:bg-white/[0.03] hover:text-slate-200"
+                      }`}
+                      style={
+                        isActive
+                          ? {
+                              borderColor: `${track.accentHex}66`,
+                              boxShadow: `inset 0 0 18px ${track.accentHex}16`,
+                            }
+                          : undefined
+                      }
+                    >
+                      <span className="flex items-center gap-2">
+                        <span
+                          className="h-1.5 w-1.5 shrink-0 rounded-full"
+                          style={{ backgroundColor: track.accentHex }}
+                          aria-hidden="true"
+                        />
+                        <span className="truncate">{track.label}</span>
+                      </span>
+                    </button>
+                  </MagneticHover>
                 );
               })}
             </div>
@@ -219,33 +233,40 @@ export function EducatorSection() {
                       {currentTrack.summary}
                     </p>
 
-                    <button
-                      type="button"
-                      onClick={handleSimulate}
-                      disabled={isRunning}
-                      className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full px-4 py-2 font-mono text-xs font-semibold text-black transition-transform hover:scale-[1.03] active:scale-[0.97] disabled:opacity-75 disabled:hover:scale-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                      style={{
-                        backgroundColor: currentTrack.accentHex,
-                        boxShadow: `0 0 24px ${currentTrack.accentHex}38`,
-                      }}
+                    <MagneticHover
+                      shimmer
+                      strength={10}
+                      glowColor={`${currentTrack.accentHex}66`}
+                      className="shrink-0 rounded-full"
                     >
-                      {isRunning ? (
-                        <>
-                          <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
-                          <span>Running...</span>
-                        </>
-                      ) : hasCompleted ? (
-                        <>
-                          <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>Re-run Simulation</span>
-                        </>
-                      ) : (
-                        <>
-                          <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                          <span>Simulate Execution</span>
-                        </>
-                      )}
-                    </button>
+                      <button
+                        type="button"
+                        onClick={handleSimulate}
+                        disabled={isRunning}
+                        className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full px-4 py-2 font-mono text-xs font-semibold text-black transition-transform disabled:opacity-75 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                        style={{
+                          backgroundColor: currentTrack.accentHex,
+                          boxShadow: `0 0 24px ${currentTrack.accentHex}38`,
+                        }}
+                      >
+                        {isRunning ? (
+                          <>
+                            <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                            <span>Running...</span>
+                          </>
+                        ) : hasCompleted ? (
+                          <>
+                            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>Re-run Simulation</span>
+                          </>
+                        ) : (
+                          <>
+                            <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                            <span>Simulate Execution</span>
+                          </>
+                        )}
+                      </button>
+                    </MagneticHover>
                   </div>
 
                   {/* Source Snippet */}
@@ -326,10 +347,10 @@ export function EducatorSection() {
                 </motion.div>
               </AnimatePresence>
             </div>
-          </div>
+          </SpotlightCard>
 
           {/* Skills & Education Compact Card */}
-          <div className="neon-border-card p-6">
+          <SpotlightCard tilt maxTilt={2.5} className="p-6">
             <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/[0.08] pb-4">
               <h3 className="text-sm font-semibold text-white">Technical Stack</h3>
               <span className="font-mono text-[11px] text-slate-400">
@@ -361,7 +382,7 @@ export function EducatorSection() {
               {PROFILE.education.institution} · Languages:{" "}
               {PROFILE.spokenLanguages.join(", ")}
             </p>
-          </div>
+          </SpotlightCard>
         </motion.div>
       </div>
     </section>

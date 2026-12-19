@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Check, Copy, FileText, Mail } from "lucide-react";
 import { PROFILE } from "@/data/profile";
+import { MagneticHover, SpotlightCard } from "@/components/ui/InteractiveMotion";
 
 function GitHubIcon() {
   return (
@@ -69,104 +70,148 @@ export function Footer() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="neon-border-card relative overflow-hidden rounded-3xl p-8 sm:p-10"
         >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-24 right-0 h-56 w-56 rounded-full opacity-20 blur-3xl transition-colors duration-500"
-            style={{
-              background: "radial-gradient(circle, #9945ff, #14f195)",
-            }}
-          />
+          <SpotlightCard
+            tilt={false}
+            spotlightColor="rgba(20, 241, 149, 0.14)"
+            secondaryColor="rgba(153, 69, 255, 0.12)"
+            className="relative overflow-hidden rounded-3xl p-8 sm:p-10"
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-24 right-0 h-56 w-56 rounded-full opacity-20 blur-3xl transition-colors duration-500"
+              style={{
+                background: "radial-gradient(circle, #9945ff, #14f195)",
+              }}
+            />
 
-          <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-xl">
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#14f195]">
-                Let&apos;s Connect
-              </p>
-              <h2 className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-white sm:text-3xl">
-                Building an AI product, Web3 protocol, or technical workshop?
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-400">
-                Reach out for engineering roles, freelance agent architecture, or
-                developer education collaborations.
-              </p>
+            <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+              <div className="max-w-xl">
+                <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#14f195]">
+                  Let&apos;s Connect
+                </p>
+                <h2 className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-white sm:text-3xl">
+                  Building an AI product, Web3 protocol, or technical workshop?
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-slate-400">
+                  Reach out for engineering roles, freelance agent architecture, or
+                  developer education collaborations.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <MagneticHover
+                  shimmer
+                  strength={12}
+                  glowColor="rgba(20, 241, 149, 0.55)"
+                  className="rounded-full"
+                >
+                  <a
+                    href={`mailto:${PROFILE.socials.email}`}
+                    className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#9945ff] via-[#00d1ff] to-[#14f195] px-5 py-2.5 text-sm font-semibold text-black transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  >
+                    <Mail className="h-4 w-4" aria-hidden="true" />
+                    <span>Email Me</span>
+                  </a>
+                </MagneticHover>
+
+                <MagneticHover
+                  shimmer
+                  strength={10}
+                  glowColor="rgba(0, 209, 255, 0.45)"
+                  className="rounded-full"
+                >
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2.5 font-mono text-xs text-slate-200 transition-colors hover:border-white/30 hover:bg-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                        <span className="text-emerald-300">Copied!</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+                        <span>{PROFILE.socials.email}</span>
+                      </>
+                    )}
+                  </button>
+                </MagneticHover>
+              </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
-              <a
-                href={`mailto:${PROFILE.socials.email}`}
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#9945ff] via-[#00d1ff] to-[#14f195] px-5 py-2.5 text-sm font-semibold text-black transition-transform hover:scale-[1.03] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            <div className="relative mt-8 flex flex-wrap items-center gap-3 border-t border-white/[0.07] pt-6">
+              <MagneticHover
+                strength={8}
+                glowColor="rgba(153, 69, 255, 0.45)"
+                className="rounded-full"
               >
-                <Mail className="h-4 w-4" aria-hidden="true" />
-                <span>Email Me</span>
-              </a>
+                <a
+                  href={PROFILE.socials.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-2 text-xs text-slate-300 transition-colors hover:border-white/25 hover:text-white"
+                >
+                  <GitHubIcon />
+                  <span>GitHub</span>
+                  <ArrowUpRight className="h-3 w-3 text-slate-500" aria-hidden="true" />
+                </a>
+              </MagneticHover>
 
-              <button
-                type="button"
-                onClick={handleCopyEmail}
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2.5 font-mono text-xs text-slate-200 transition-colors hover:border-white/30 hover:bg-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+              <MagneticHover
+                strength={8}
+                glowColor="rgba(0, 209, 255, 0.45)"
+                className="rounded-full"
               >
-                {copied ? (
-                  <>
-                    <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
-                    <span className="text-emerald-300">Copied!</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
-                    <span>{PROFILE.socials.email}</span>
-                  </>
-                )}
-              </button>
+                <a
+                  href={PROFILE.socials.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-2 text-xs text-slate-300 transition-colors hover:border-white/25 hover:text-white"
+                >
+                  <LinkedInIcon />
+                  <span>LinkedIn</span>
+                  <ArrowUpRight className="h-3 w-3 text-slate-500" aria-hidden="true" />
+                </a>
+              </MagneticHover>
+
+              <MagneticHover
+                strength={8}
+                glowColor="rgba(255, 255, 255, 0.35)"
+                className="rounded-full"
+              >
+                <a
+                  href={PROFILE.socials.twitter}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-2 text-xs text-slate-300 transition-colors hover:border-white/25 hover:text-white"
+                >
+                  <XIcon />
+                  <span>X / Twitter</span>
+                  <ArrowUpRight className="h-3 w-3 text-slate-500" aria-hidden="true" />
+                </a>
+              </MagneticHover>
+
+              <MagneticHover
+                strength={8}
+                glowColor="rgba(20, 241, 149, 0.45)"
+                className="rounded-full"
+              >
+                <a
+                  href={PROFILE.socials.resume}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-2 text-xs text-slate-300 transition-colors hover:border-white/25 hover:text-white"
+                >
+                  <FileText className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+                  <span>Resume PDF</span>
+                  <ArrowUpRight className="h-3 w-3 text-slate-500" aria-hidden="true" />
+                </a>
+              </MagneticHover>
             </div>
-          </div>
-
-          <div className="relative mt-8 flex flex-wrap items-center gap-3 border-t border-white/[0.07] pt-6">
-            <a
-              href={PROFILE.socials.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-2 text-xs text-slate-300 transition-colors hover:border-white/25 hover:text-white"
-            >
-              <GitHubIcon />
-              <span>GitHub</span>
-              <ArrowUpRight className="h-3 w-3 text-slate-500" aria-hidden="true" />
-            </a>
-
-            <a
-              href={PROFILE.socials.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-2 text-xs text-slate-300 transition-colors hover:border-white/25 hover:text-white"
-            >
-              <LinkedInIcon />
-              <span>LinkedIn</span>
-              <ArrowUpRight className="h-3 w-3 text-slate-500" aria-hidden="true" />
-            </a>
-
-            <a
-              href={PROFILE.socials.twitter}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-2 text-xs text-slate-300 transition-colors hover:border-white/25 hover:text-white"
-            >
-              <XIcon />
-              <span>X / Twitter</span>
-              <ArrowUpRight className="h-3 w-3 text-slate-500" aria-hidden="true" />
-            </a>
-
-            <a
-              href={PROFILE.socials.resume}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-2 text-xs text-slate-300 transition-colors hover:border-white/25 hover:text-white"
-            >
-              <FileText className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
-              <span>Resume PDF</span>
-              <ArrowUpRight className="h-3 w-3 text-slate-500" aria-hidden="true" />
-            </a>
-          </div>
+          </SpotlightCard>
         </motion.div>
 
         <div className="mt-8 flex flex-col items-center justify-between gap-2 text-xs text-slate-500 sm:flex-row">

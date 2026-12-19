@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Bot, Send, Sparkles, User, X } from "lucide-react";
 import { PROFILE } from "@/data/profile";
+import { MagneticHover } from "@/components/ui/InteractiveMotion";
 
 interface ChatMessage {
   id: string;
@@ -290,14 +291,20 @@ export function AIChatWidget({
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {QUICK_PROMPTS.map((prompt) => (
-                      <button
+                      <MagneticHover
                         key={prompt}
-                        type="button"
-                        onClick={() => void sendMessage(prompt)}
-                        className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-left text-[11px] text-slate-300 transition-colors hover:border-[var(--accent)]/45 hover:bg-white/[0.07] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                        strength={6}
+                        glowColor="rgba(0, 209, 255, 0.4)"
+                        className="rounded-full"
                       >
-                        {prompt}
-                      </button>
+                        <button
+                          type="button"
+                          onClick={() => void sendMessage(prompt)}
+                          className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-left text-[11px] text-slate-300 transition-colors hover:border-[var(--accent)]/45 hover:bg-white/[0.07] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                        >
+                          {prompt}
+                        </button>
+                      </MagneticHover>
                     ))}
                   </div>
                 </div>
@@ -321,40 +328,53 @@ export function AIChatWidget({
                 disabled={isLoading}
                 className="flex-1 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs text-white placeholder:text-slate-500 focus:border-[var(--accent)]/60 focus:outline-none disabled:opacity-60"
               />
-              <button
-                type="submit"
-                disabled={isLoading || !input.trim()}
-                aria-label="Send message"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-slate-950 transition-transform hover:scale-[1.04] active:scale-[0.96] disabled:opacity-40 disabled:hover:scale-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                style={{ backgroundColor: "var(--accent)" }}
+              <MagneticHover
+                strength={6}
+                glowColor="rgba(20, 241, 149, 0.5)"
+                className="rounded-xl"
               >
-                <Send className="h-4 w-4" />
-              </button>
+                <button
+                  type="submit"
+                  disabled={isLoading || !input.trim()}
+                  aria-label="Send message"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-slate-950 transition-transform disabled:opacity-40 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  style={{ backgroundColor: "var(--accent)" }}
+                >
+                  <Send className="h-4 w-4" />
+                </button>
+              </MagneticHover>
             </form>
           </motion.section>
         )}
       </AnimatePresence>
 
       {/* Floating trigger pill */}
-      <button
-        type="button"
-        onClick={() => setOpen((prev) => !prev)}
-        aria-expanded={open}
-        aria-label={open ? "Close AI assistant" : "Ask AI about Abhishek"}
-        className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#06080f]/95 px-4 py-2.5 text-xs font-medium text-slate-100 shadow-lg shadow-black/70 backdrop-blur-xl transition-all hover:border-[#14f195]/60 hover:scale-[1.03] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14f195]"
-        style={{
-          boxShadow: open
-            ? "0 0 28px color-mix(in srgb, var(--accent) 32%, transparent)"
-            : undefined,
-        }}
+      <MagneticHover
+        shimmer
+        strength={12}
+        glowColor="rgba(20, 241, 149, 0.55)"
+        className="rounded-full"
       >
-        <Sparkles
-          className={`h-4 w-4 ${isLoading ? "animate-spin" : ""}`}
-          style={{ color: "var(--accent)" }}
-          aria-hidden="true"
-        />
-        <span>{open ? "Close AI" : "Ask AI about Abhishek"}</span>
-      </button>
+        <button
+          type="button"
+          onClick={() => setOpen((prev) => !prev)}
+          aria-expanded={open}
+          aria-label={open ? "Close AI assistant" : "Ask AI about Abhishek"}
+          className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#06080f]/95 px-4 py-2.5 text-xs font-medium text-slate-100 shadow-lg shadow-black/70 backdrop-blur-xl transition-all hover:border-[#14f195]/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14f195]"
+          style={{
+            boxShadow: open
+              ? "0 0 28px color-mix(in srgb, var(--accent) 32%, transparent)"
+              : undefined,
+          }}
+        >
+          <Sparkles
+            className={`h-4 w-4 ${isLoading ? "animate-spin" : ""}`}
+            style={{ color: "var(--accent)" }}
+            aria-hidden="true"
+          />
+          <span>{open ? "Close AI" : "Ask AI about Abhishek"}</span>
+        </button>
+      </MagneticHover>
     </div>
   );
 }

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Box, FileText, Layers, Menu, X } from "lucide-react";
 import { PROFILE } from "@/data/profile";
+import { MagneticHover } from "@/components/ui/InteractiveMotion";
 
 interface NavbarProps {
   is3DMode: boolean;
@@ -59,53 +60,77 @@ export function Navbar({ is3DMode, onToggle3D, reducedMotion }: NavbarProps) {
         {/* Right actions */}
         <div className="flex items-center gap-2.5">
           {/* 3D / 2D Mode Toggle */}
-          <button
-            type="button"
-            onClick={onToggle3D}
-            aria-pressed={is3DMode}
-            title={
-              reducedMotion
-                ? "Reduced motion detected — click to toggle 3D background"
-                : is3DMode
-                  ? "Switch to lightweight 2D mode"
-                  : "Enable interactive 3D background"
-            }
-            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-mono text-xs transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+          <MagneticHover
+            strength={8}
+            shimmer
+            glowColor={
               is3DMode
-                ? "border-[var(--accent)]/40 bg-[var(--accent)]/10 text-slate-100"
-                : "border-white/10 bg-white/[0.03] text-slate-400 hover:border-white/20 hover:text-slate-200"
-            }`}
+                ? "rgba(20, 241, 149, 0.45)"
+                : "rgba(0, 209, 255, 0.35)"
+            }
+            className="rounded-full"
           >
-            {is3DMode ? (
-              <Box className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
-            ) : (
-              <Layers className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
-            )}
-            <span>{is3DMode ? "3D Mode" : "2D Mode"}</span>
-          </button>
+            <button
+              type="button"
+              onClick={onToggle3D}
+              aria-pressed={is3DMode}
+              title={
+                reducedMotion
+                  ? "Reduced motion detected — click to toggle 3D background"
+                  : is3DMode
+                    ? "Switch to lightweight 2D mode"
+                    : "Enable interactive 3D background"
+              }
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-mono text-xs transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+                is3DMode
+                  ? "border-[var(--accent)]/40 bg-[var(--accent)]/10 text-slate-100"
+                  : "border-white/10 bg-white/[0.03] text-slate-400 hover:border-white/20 hover:text-slate-200"
+              }`}
+            >
+              {is3DMode ? (
+                <Box className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+              ) : (
+                <Layers className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+              )}
+              <span>{is3DMode ? "3D Mode" : "2D Mode"}</span>
+            </button>
+          </MagneticHover>
 
           {/* Resume link */}
-          <a
-            href={PROFILE.socials.resume}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-white/25 hover:bg-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+          <MagneticHover
+            strength={8}
+            shimmer
+            glowColor="rgba(153, 69, 255, 0.45)"
+            className="hidden sm:inline-flex rounded-full"
           >
-            <FileText className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
-            <span>Resume</span>
-          </a>
+            <a
+              href={PROFILE.socials.resume}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-white/25 hover:bg-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+            >
+              <FileText className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+              <span>Resume</span>
+            </a>
+          </MagneticHover>
 
           {/* Mobile menu button */}
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-menu"
-            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex md:hidden h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-slate-300 hover:border-white/20 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+          <MagneticHover
+            strength={6}
+            glowColor="rgba(0, 209, 255, 0.4)"
+            className="inline-flex md:hidden rounded-lg"
           >
-            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          </button>
+            <button
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-menu"
+              aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-slate-300 hover:border-white/20 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+            >
+              {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </button>
+          </MagneticHover>
         </div>
       </nav>
 

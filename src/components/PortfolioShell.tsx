@@ -16,10 +16,7 @@ import { Footer } from "@/components/ui/Footer";
 import { AIChatWidget } from "@/components/ui/AIChatWidget";
 
 const AgentCanvas = dynamic(
-  () =>
-    import("@/components/canvas/AgentCanvas").then((mod) => ({
-      default: mod.AgentCanvas,
-    })),
+  () => import("@/components/canvas/AgentCanvas"),
   { ssr: false }
 );
 
