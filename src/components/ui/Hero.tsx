@@ -334,11 +334,11 @@ function RustIntroCard({
         <PythonBadgeIcon />
       </FloatingCornerBadge>
 
-      {/* Fixed-proportion card with 1px purple-to-emerald gradient border */}
+      {/* Balanced card with 1px purple-to-emerald gradient border */}
       <div className="w-full rounded-2xl bg-gradient-to-br from-[#9945ff]/65 via-[#00d1ff]/30 to-[#14f195]/65 p-[1px] shadow-[0_24px_60px_-24px_rgba(153,69,255,0.35),0_12px_36px_-20px_rgba(20,241,149,0.28)]">
-        <div className="flex h-[404px] w-full flex-col rounded-[15px] bg-[#06080f]/88 backdrop-blur-md">
+        <div className="flex min-h-[448px] w-full flex-col rounded-[15px] bg-[#06080f]/88 backdrop-blur-md">
           {/* Minimal window bar with clean clearance under top corner badges */}
-          <div className="flex shrink-0 items-center justify-between border-b border-white/[0.08] px-5 pt-7 pb-3 sm:px-6">
+          <div className="flex shrink-0 items-center justify-between border-b border-white/[0.08] px-6 pt-7 pb-3">
             <div className="flex items-center gap-2 font-mono text-xs text-slate-200">
               <span
                 className="h-2 w-2 rounded-full bg-[#14f195] shadow-[0_0_10px_#14f195]"
@@ -351,9 +351,9 @@ function RustIntroCard({
             </span>
           </div>
 
-          {/* Syntax-highlighted Rust intro snippet (zero overlap, zero scrolling) */}
-          <div className="flex flex-1 items-center overflow-hidden px-4 pt-4 pb-9 sm:px-6">
-            <pre className="w-full whitespace-pre font-mono text-[9.5px] leading-[1.74] text-slate-200 min-[400px]:text-[10.5px] sm:text-[12px] xl:text-[12.5px]">
+          {/* Syntax-highlighted Rust intro snippet (zero clipping, generous badge clearance) */}
+          <div className="flex flex-1 items-start px-6 pt-6 pb-11 sm:px-7">
+            <pre className="w-full whitespace-pre font-mono text-[9.5px] leading-[1.64] text-slate-200 min-[400px]:text-[10.5px] sm:text-[12px] xl:text-[12.5px]">
               <code>
                 <span className="text-[#c084fc]">struct</span>{" "}
                 <span className="text-[#00d1ff]">Builder</span> {"{"}
