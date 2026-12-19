@@ -14,6 +14,8 @@ interface ChatMessage {
 
 interface AIChatWidgetProps {
   onThinkingChange: (thinking: boolean) => void;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 }
 
 const QUICK_PROMPTS = [
@@ -29,8 +31,21 @@ const WELCOME_MESSAGE: ChatMessage = {
   content: `Hi! I'm the AI assistant for ${PROFILE.name}. Ask me about his Agentic AI stack, Solana/Web3 builds, teaching work, or hiring availability.`,
 };
 
-export function AIChatWidget({ onThinkingChange }: AIChatWidgetProps) {
-  const [open, setOpen] = useState(false);
+export function AIChatWidget({
+  onThinkingChange,
+  open: controlledOpen,
+  onOpenChange,
+}: AIChatWidgetProps) {
+  const [internalOpen, setInternalOpen] = useState(false);
+  const open = controlledOpen ?? internalOpen;
+  const setOpen = (next: boolean | ((prev: boolean) => boolean)) => {
+    const resolved = typeof next === "function" ? next(open) : next;
+    if (onOpenChange) {
+      onOpenChange(resolved);
+    } else {
+      setInternalOpen(resolved);
+    }
+  };
   const [messages, setMessages] = useState<ChatMessage[]>([WELCOME_MESSAGE]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -60,12 +75,16 @@ export function AIChatWidget({ onThinkingChange }: AIChatWidgetProps) {
     if (!open) return;
     const handleKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setOpen(false);
+        if (onOpenChange) {
+          onOpenChange(false);
+        } else {
+          setInternalOpen(false);
+        }
       }
     };
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
-  }, [open]);
+  }, [open, onOpenChange]);
 
   const sendMessage = async (rawText: string) => {
     const text = rawText.trim();

@@ -27,18 +27,21 @@ interface PortfolioShellProps {
   projects: ProjectItem[];
   dataSource?: "github" | "static";
   repoCount?: number | null;
+  customAiLogoSrc?: string | null;
 }
 
 export function PortfolioShell({
   projects,
   dataSource = "static",
   repoCount = null,
+  customAiLogoSrc = null,
 }: PortfolioShellProps) {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>("all");
   const [is3DMode, setIs3DMode] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [isAIThinking, setIsAIThinking] = useState(false);
+  const [isChatOpen, setIsChatOpen] = useState(false);
 
   // Ref updated via passive scroll listener (0 React re-renders during scroll)
   const gridMorphRef = useRef(0);
@@ -146,6 +149,8 @@ export function PortfolioShell({
             onSelectCategory={setActiveCategory}
             is3DMode={is3DMode}
             repoCount={repoCount}
+            customAiLogoSrc={customAiLogoSrc}
+            onOpenChat={() => setIsChatOpen(true)}
           />
 
           <ProjectsSection
@@ -163,7 +168,11 @@ export function PortfolioShell({
       </div>
 
       {/* Layer 50: Floating Gemini AI Portfolio Assistant */}
-      <AIChatWidget onThinkingChange={setIsAIThinking} />
+      <AIChatWidget
+        onThinkingChange={setIsAIThinking}
+        open={isChatOpen}
+        onOpenChange={setIsChatOpen}
+      />
     </MotionConfig>
   );
 }
