@@ -153,7 +153,7 @@ export function AIChatWidget({ onThinkingChange }: AIChatWidgetProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-3 flex h-[min(520px,calc(100vh-7rem))] w-[min(370px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#070b14]/92 shadow-2xl shadow-black/60 backdrop-blur-2xl"
+            className="mb-3 flex h-[min(520px,calc(100vh-7rem))] w-[min(370px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#06080f]/95 shadow-2xl shadow-black/80 backdrop-blur-2xl"
           >
             {/* Header */}
             <div className="flex items-center justify-between border-b border-white/[0.08] bg-white/[0.02] px-4 py-3">
@@ -322,7 +322,7 @@ export function AIChatWidget({ onThinkingChange }: AIChatWidgetProps) {
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-label={open ? "Close AI assistant" : "Ask AI about Abhishek"}
-        className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#090e1a]/90 px-4 py-2.5 text-xs font-medium text-slate-100 shadow-lg shadow-black/50 backdrop-blur-xl transition-all hover:border-[var(--accent)]/60 hover:scale-[1.03] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+        className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#06080f]/95 px-4 py-2.5 text-xs font-medium text-slate-100 shadow-lg shadow-black/70 backdrop-blur-xl transition-all hover:border-[#14f195]/60 hover:scale-[1.03] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14f195]"
         style={{
           boxShadow: open
             ? "0 0 28px color-mix(in srgb, var(--accent) 32%, transparent)"

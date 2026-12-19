@@ -21,7 +21,7 @@ export function Navbar({ is3DMode, onToggle3D, reducedMotion }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-white/[0.06] bg-[#05070d]/75 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 w-full border-b border-white/[0.08] bg-black/75 backdrop-blur-xl">
       <nav
         aria-label="Primary navigation"
         className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8"
@@ -29,10 +29,10 @@ export function Navbar({ is3DMode, onToggle3D, reducedMotion }: NavbarProps) {
         {/* Brand mark */}
         <a
           href="#top"
-          className="group flex items-center gap-2.5 text-sm font-semibold tracking-tight text-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-md"
+          className="group flex items-center gap-2.5 text-sm font-semibold tracking-tight text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#14f195] rounded-md"
         >
           <span
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] font-mono text-xs text-slate-100 transition-colors group-hover:border-[var(--accent)]"
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-gradient-to-br from-[#9945ff]/25 via-black to-[#14f195]/20 font-mono text-xs text-white transition-all group-hover:border-[#14f195]/60"
             aria-hidden="true"
           >
             AG
@@ -118,7 +118,7 @@ export function Navbar({ is3DMode, onToggle3D, reducedMotion }: NavbarProps) {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="overflow-hidden border-t border-white/[0.06] bg-[#05070d]/95 md:hidden"
+            className="overflow-hidden border-t border-white/[0.08] bg-black/95 md:hidden"
           >
             <div className="flex flex-col gap-1 px-4 py-3">
               {NAV_LINKS.map((link) => (

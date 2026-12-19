@@ -153,7 +153,7 @@ export function NeuralNetwork({
 
   const pointUniforms = useMemo(
     () => ({
-      uColor: { value: new THREE.Color("#22d3ee") },
+      uColor: { value: new THREE.Color("#14f195") },
       uIntensity: { value: 0.9 },
       uPixelRatio: { value: 1.0 },
       uSize: { value: 14.0 },

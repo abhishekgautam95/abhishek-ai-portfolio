@@ -52,56 +52,75 @@ export interface MiniLabStep {
   codeSnippet: string;
 }
 
+export interface PlaygroundLogLine {
+  timeMs: string;
+  tag: string;
+  message: string;
+  tone?: "default" | "accent" | "success" | "warn";
+}
+
+export interface PlaygroundTrack {
+  id: "agentic-python" | "web3-rust" | "teaching-ts";
+  label: string;
+  runtime: string;
+  fileName: string;
+  accentHex: string;
+  summary: string;
+  codeSnippet: string;
+  logs: PlaygroundLogLine[];
+  resultBanner: string;
+}
+
 export const CATEGORIES: CategoryMeta[] = [
   {
     id: "all",
     label: "All Systems",
     shortLabel: "All",
     description: "Autonomous agents, Solana protocols, and developer tools.",
-    accentHex: "#22d3ee",
-    secondaryHex: "#6366f1",
-    pillClass: "border-cyan-400/30 bg-cyan-400/10 text-cyan-200",
-    dotClass: "bg-cyan-400",
+    accentHex: "#14f195",
+    secondaryHex: "#9945ff",
+    pillClass: "border-[#14f195]/30 bg-[#14f195]/10 text-[#8ffad0]",
+    dotClass: "bg-[#14f195]",
   },
   {
     id: "ai",
     label: "AI & Agents",
     shortLabel: "AI & Agents",
     description: "LLM orchestration, RAG pipelines, and autonomous reasoning.",
-    accentHex: "#22d3ee",
-    secondaryHex: "#38bdf8",
-    pillClass: "border-cyan-400/30 bg-cyan-400/10 text-cyan-200",
-    dotClass: "bg-cyan-400",
+    accentHex: "#00d1ff",
+    secondaryHex: "#9945ff",
+    pillClass: "border-[#00d1ff]/30 bg-[#00d1ff]/10 text-[#9cebff]",
+    dotClass: "bg-[#00d1ff]",
   },
   {
     id: "web3",
     label: "Web3 & Solana",
     shortLabel: "Web3 & Solana",
     description: "Smart contracts, cross-chain payments, and verifiable identity.",
-    accentHex: "#10b981",
-    secondaryHex: "#a78bfa",
-    pillClass: "border-emerald-400/30 bg-emerald-400/10 text-emerald-200",
-    dotClass: "bg-emerald-400",
+    accentHex: "#14f195",
+    secondaryHex: "#9945ff",
+    pillClass: "border-[#14f195]/30 bg-[#14f195]/10 text-[#8ffad0]",
+    dotClass: "bg-[#14f195]",
   },
   {
     id: "education",
     label: "Education",
     shortLabel: "Education",
     description: "AI mentors, guided feedback systems, and hands-on workshops.",
-    accentHex: "#f59e0b",
-    secondaryHex: "#fbbf24",
-    pillClass: "border-amber-400/30 bg-amber-400/10 text-amber-200",
-    dotClass: "bg-amber-400",
+    accentHex: "#9945ff",
+    secondaryHex: "#00d1ff",
+    pillClass: "border-[#9945ff]/35 bg-[#9945ff]/15 text-[#d7b8ff]",
+    dotClass: "bg-[#9945ff]",
   },
   {
     id: "fullstack",
     label: "Full Stack",
     shortLabel: "Full Stack",
     description: "Type-safe APIs, reactive interfaces, and scalable products.",
-    accentHex: "#818cf8",
-    secondaryHex: "#38bdf8",
-    pillClass: "border-indigo-400/30 bg-indigo-400/10 text-indigo-200",
-    dotClass: "bg-indigo-400",
+    accentHex: "#00d1ff",
+    secondaryHex: "#14f195",
+    pillClass: "border-[#00d1ff]/30 bg-[#00d1ff]/10 text-[#9cebff]",
+    dotClass: "bg-[#00d1ff]",
   },
 ];
 
@@ -251,6 +270,80 @@ export const PROFILE = {
 });`,
     },
   ] satisfies MiniLabStep[],
+  playgroundTracks: [
+    {
+      id: "agentic-python",
+      label: "Agentic AI (Python)",
+      runtime: "Python 3.12 · LangChain / RAG",
+      fileName: "vanguard_agent.py",
+      accentHex: "#00d1ff",
+      summary:
+        "Autonomous RAG retrieval paired with deterministic tool calling and grounded citation verification.",
+      codeSnippet: `async def run_risk_agent(supplier_id: str) -> RiskBrief:
+    context = await rag.hybrid_search(supplier_id, top_k=4, min_score=0.74)
+    signals = await tools.fetch_freight_alerts(supplier_id)
+    verdict = await planner.synthesize(context=context, signals=signals)
+    return RiskBrief.verify_citations(verdict, sources=context)`,
+      logs: [
+        { timeMs: "00:00.012", tag: "INIT", message: "Booting Vanguard planner loop (model=gemini-3.5-flash-lite)" },
+        { timeMs: "00:00.068", tag: "RAG", message: "Hybrid vector lookup → 4 supplier risk chunks (avg score 0.86)", tone: "accent" },
+        { timeMs: "00:00.141", tag: "TOOL", message: "fetch_freight_alerts('IND-WEST-04') → delay_index=0.71", tone: "warn" },
+        { timeMs: "00:00.219", tag: "GUARD", message: "Citation audit passed: 4/4 claims grounded to retrieved docs" },
+        { timeMs: "00:00.264", tag: "DONE", message: "Verified RiskBrief emitted · reroute mitigation attached", tone: "success" },
+      ],
+      resultBanner: "✓ Verified — Grounded RAG plan returned in 264ms (4/4 citations)",
+    },
+    {
+      id: "web3-rust",
+      label: "Web3 Security (Solana / Rust)",
+      runtime: "Rust / Foundry · GuardianX",
+      fileName: "circuit_breaker.rs",
+      accentHex: "#14f195",
+      summary:
+        "GuardianX runtime firewall simulating transactions inside an isolated fork before signing or executing.",
+      codeSnippet: `pub fn evaluate_tx(ix: &TransactionCtx, policy: &Policy) -> FirewallVerdict {
+    let sim = fork_sim::dry_run(ix)?;
+    let risk = anomaly_score(&sim.balance_deltas, &sim.cpi_depth);
+    if risk > policy.max_risk_bps {
+        return FirewallVerdict::TripCircuitBreaker(risk);
+    }
+    FirewallVerdict::Verified(sim.digest)
+}`,
+      logs: [
+        { timeMs: "00:00.009", tag: "HOOK", message: "Intercepted pending CPI bundle (3 instructions, 2 signers)" },
+        { timeMs: "00:00.054", tag: "FORK", message: "Fork simulator booted · dry-running balance state deltas", tone: "accent" },
+        { timeMs: "00:00.118", tag: "SCAN", message: "Drain signature check: 0 unauthorized token approvals found" },
+        { timeMs: "00:00.163", tag: "RULE", message: "Risk score 12 bps < policy threshold 150 bps" },
+        { timeMs: "00:00.189", tag: "PASS", message: "Firewall status: SAFE · Proof-of-Exploit negative", tone: "success" },
+      ],
+      resultBanner: "✓ Verified — Circuit breaker clear in 189ms (risk: 12 bps)",
+    },
+    {
+      id: "teaching-ts",
+      label: "Teaching Agent (TypeScript)",
+      runtime: "TypeScript · CodeSensei",
+      fileName: "mentor_eval.ts",
+      accentHex: "#9945ff",
+      summary:
+        "CodeSensei dual-persona rubric evaluator returning targeted engineering hints instead of dumping answers.",
+      codeSnippet: `export async function evaluateSubmission(code: string, rubric: Rubric) {
+  const astChecks = runStaticChecks(code);
+  const scored = await judgeAgent.score({ code, astChecks, rubric });
+  return mentorAgent.coach({
+    gaps: scored.missedEdgeCases,
+    style: "socratic-first",
+  });
+}`,
+      logs: [
+        { timeMs: "00:00.011", tag: "AST", message: "Parsed submission · complexity O(n log n), 1 edge case flagged" },
+        { timeMs: "00:00.082", tag: "JUDGE", message: "Rubric scored: Correctness 8/10 · Clarity 9/10 · Tests 7/10", tone: "accent" },
+        { timeMs: "00:00.156", tag: "COACH", message: "Drafted guiding hint for empty-array boundary condition" },
+        { timeMs: "00:00.204", tag: "CHECK", message: "No spoiler solution leaked · Socratic prompt verified" },
+        { timeMs: "00:00.231", tag: "READY", message: "Feedback card delivered with 15-min follow-up exercise", tone: "success" },
+      ],
+      resultBanner: "✓ Verified — Rubric feedback synthesized in 231ms (score: 24/30)",
+    },
+  ] satisfies PlaygroundTrack[],
 };
 
 export const FEATURED_PROJECTS: ProjectItem[] = [

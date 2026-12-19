@@ -19,7 +19,7 @@ const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://abhishek-ai-portfolio.vercel.app";
 
 export const viewport: Viewport = {
-  themeColor: "#05070d",
+  themeColor: "#000000",
   colorScheme: "dark",
 };
 

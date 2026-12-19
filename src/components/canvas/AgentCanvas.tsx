@@ -88,8 +88,8 @@ export function AgentCanvas({
             canvas.addEventListener("webglcontextlost", handleLost, false);
           }}
         >
-          <color attach="background" args={["#05070d"]} />
-          <fog attach="fog" args={["#05070d", 10, 24]} />
+          <color attach="background" args={["#000000"]} />
+          <fog attach="fog" args={["#000000", 10, 24]} />
 
           <ambientLight intensity={0.35} />
           <pointLight position={[5, 4, 6]} intensity={0.85} color={meta.accentHex} />

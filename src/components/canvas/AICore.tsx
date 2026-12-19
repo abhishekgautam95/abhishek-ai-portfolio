@@ -63,8 +63,8 @@ const FRAGMENT_SHADER = /* glsl */ `
     // Smooth energy band sweeping gently across the surface
     float band = smoothstep(0.35, 0.98, sin(vNoise * 3.6 + uTime * 0.85) * 0.5 + 0.5);
 
-    // Blend obsidian core interior into luminous accent rim
-    vec3 baseObsidian = vec3(0.03, 0.048, 0.095);
+    // Blend pure obsidian core interior into luminous Solana neon rim
+    vec3 baseObsidian = vec3(0.015, 0.018, 0.032);
     vec3 rimColor = mix(uPrimaryColor, uSecondaryColor, clamp(vNoise * 0.5 + 0.5, 0.0, 1.0));
 
     // Subtle HDR rim + energy band balanced so typography stays effortless to read
@@ -103,8 +103,8 @@ export function AICore({
       uPulseSpeed: { value: 1.0 },
       uDisplacement: { value: 0.14 },
       uIntensity: { value: 1.0 },
-      uPrimaryColor: { value: new THREE.Color("#22d3ee") },
-      uSecondaryColor: { value: new THREE.Color("#6366f1") },
+      uPrimaryColor: { value: new THREE.Color("#14f195") },
+      uSecondaryColor: { value: new THREE.Color("#9945ff") },
     }),
     []
   );

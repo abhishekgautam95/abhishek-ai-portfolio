@@ -1,15 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --background: #05070d;
-  --foreground: #f1f5f9;
+  --background: #000000;
+  --foreground: #f8fafc;
   --muted: #94a3b8;
-  --surface: rgba(10, 14, 24, 0.56);
-  --surface-strong: rgba(13, 20, 36, 0.78);
+  --surface: rgba(6, 8, 15, 0.85);
+  --surface-strong: rgba(10, 14, 24, 0.94);
   --border-subtle: rgba(255, 255, 255, 0.09);
-  --border-hover: rgba(255, 255, 255, 0.19);
-  --accent: #22d3ee;
-  --accent-secondary: #6366f1;
+  --border-hover: rgba(255, 255, 255, 0.22);
+  --accent: #14f195;
+  --accent-secondary: #9945ff;
+  --sol-purple: #9945ff;
+  --sol-emerald: #14f195;
+  --sol-cyan: #00d1ff;
 }
 
 @theme inline {
@@ -35,8 +38,8 @@ body {
 /* Subtle engineering grid background */
 .bg-grid-pattern {
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 
@@ -45,16 +48,24 @@ body {
   -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 18%, #000 35%, transparent 100%);
 }
 
-/* Refined dark glass card */
+/* Signature Solana-inspired gradient text */
+.sol-gradient-text {
+  background-image: linear-gradient(105deg, #9945ff 0%, #00d1ff 50%, #14f195 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Refined pure-black frosted glass card */
 .glass-panel {
   background: var(--surface);
   border: 1px solid var(--border-subtle);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
 .glass-panel-hover {
-  transition: border-color 220ms ease, background-color 220ms ease, transform 220ms ease;
+  transition: border-color 240ms ease, background-color 240ms ease, box-shadow 240ms ease, transform 240ms ease;
 }
 
 .glass-panel-hover:hover {
@@ -62,18 +73,64 @@ body {
   background: var(--surface-strong);
 }
 
-/* Smooth accent radial glow for 2D / Low-Power fallback & hero depth */
+/* 1px gradient border card wrapper */
+.neon-border-card {
+  position: relative;
+  border-radius: 1rem;
+  background: rgba(6, 8, 15, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  transition: border-color 260ms ease, box-shadow 260ms ease, transform 260ms ease;
+}
+
+.neon-border-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    130deg,
+    rgba(153, 69, 255, 0.55),
+    rgba(0, 209, 255, 0.4),
+    rgba(20, 241, 149, 0.55)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 280ms ease;
+}
+
+.neon-border-card:hover::before {
+  opacity: 1;
+}
+
+.neon-border-card:hover {
+  box-shadow:
+    0 18px 44px -24px rgba(20, 241, 149, 0.25),
+    0 8px 28px -18px rgba(153, 69, 255, 0.28);
+}
+
+/* Smooth accent radial glow for 2D / Low-Power fallback */
 .ambient-glow {
   background:
-    radial-gradient(circle at 70% 24%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 44%),
-    radial-gradient(circle at 18% 72%, color-mix(in srgb, var(--accent-secondary) 14%, transparent), transparent 42%);
+    radial-gradient(circle at 74% 22%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 44%),
+    radial-gradient(circle at 18% 72%, color-mix(in srgb, var(--accent-secondary) 20%, transparent), transparent 46%);
   transition: background 600ms ease;
 }
 
 /* Selection styling */
 ::selection {
-  background: rgba(34, 211, 238, 0.25);
-  color: #f8fafc;
+  background: rgba(20, 241, 149, 0.26);
+  color: #ffffff;
 }
 
 /* Respect reduced motion preferences */

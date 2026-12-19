@@ -103,10 +103,10 @@ export function PortfolioShell({
 
   return (
     <MotionConfig reducedMotion="user">
-      {/* Layer 0: Base obsidian + 2D radial glow fallback */}
+      {/* Layer 0: Pure black canvas + 2D radial glow fallback */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#05070d]"
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-black"
       >
         <div
           className={`ambient-glow absolute inset-0 transition-opacity duration-700 ${
@@ -145,6 +145,7 @@ export function PortfolioShell({
             activeCategory={activeCategory}
             onSelectCategory={setActiveCategory}
             is3DMode={is3DMode}
+            repoCount={repoCount}
           />
 
           <ProjectsSection

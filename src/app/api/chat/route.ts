@@ -76,7 +76,7 @@ export async function POST(request: Request) {
       config: {
         systemInstruction: AI_SYSTEM_PROMPT,
         temperature: 0.65,
-        maxOutputTokens: 450,
+        maxOutputTokens: 900,
       },
     });
 

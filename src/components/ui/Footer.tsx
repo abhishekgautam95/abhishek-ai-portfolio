@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { ArrowUpRight, Check, Copy, FileText, Mail } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 
@@ -60,19 +61,27 @@ export function Footer() {
   return (
     <footer
       id="contact"
-      className="mt-auto border-t border-white/[0.06] bg-[#04060b]/80 backdrop-blur-md"
+      className="mt-auto border-t border-white/[0.08] bg-black/80 backdrop-blur-md"
     >
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="glass-panel relative overflow-hidden rounded-3xl p-8 sm:p-10">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className="neon-border-card relative overflow-hidden rounded-3xl p-8 sm:p-10"
+        >
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -bottom-24 right-0 h-56 w-56 rounded-full opacity-20 blur-3xl transition-colors duration-500"
-            style={{ backgroundColor: "var(--accent)" }}
+            style={{
+              background: "radial-gradient(circle, #9945ff, #14f195)",
+            }}
           />
 
           <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-xl">
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-slate-400">
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#14f195]">
                 Let&apos;s Connect
               </p>
               <h2 className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-white sm:text-3xl">
@@ -87,8 +96,7 @@ export function Footer() {
             <div className="flex flex-wrap items-center gap-3">
               <a
                 href={`mailto:${PROFILE.socials.email}`}
-                className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-slate-950 transition-transform hover:scale-[1.02] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                style={{ backgroundColor: "var(--accent)" }}
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#9945ff] via-[#00d1ff] to-[#14f195] px-5 py-2.5 text-sm font-semibold text-black transition-transform hover:scale-[1.03] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 <span>Email Me</span>
@@ -159,7 +167,7 @@ export function Footer() {
               <ArrowUpRight className="h-3 w-3 text-slate-500" aria-hidden="true" />
             </a>
           </div>
-        </div>
+        </motion.div>
 
         <div className="mt-8 flex flex-col items-center justify-between gap-2 text-xs text-slate-500 sm:flex-row">
           <p>
