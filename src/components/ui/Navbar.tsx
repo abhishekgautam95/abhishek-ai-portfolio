@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Box, FileText, Layers, Menu, X } from "lucide-react";
 import { PROFILE } from "@/data/profile";
@@ -13,13 +13,65 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { href: "#projects", label: "Projects" },
-  { href: "#educator", label: "Builder & Educator" },
-  { href: "#contact", label: "Contact" },
+  {
+    href: "#projects",
+    id: "projects",
+    label: "Projects",
+    accent: "#14f195",
+    glowColor: "rgba(20, 241, 149, 0.55)",
+    tintBg: "rgba(20, 241, 149, 0.12)",
+  },
+  {
+    href: "#educator",
+    id: "educator",
+    label: "Builder & Educator",
+    accent: "#9945ff",
+    glowColor: "rgba(153, 69, 255, 0.58)",
+    tintBg: "rgba(153, 69, 255, 0.14)",
+  },
+  {
+    href: "#contact",
+    id: "contact",
+    label: "Contact",
+    accent: "#00d1ff",
+    glowColor: "rgba(0, 209, 255, 0.55)",
+    tintBg: "rgba(0, 209, 255, 0.12)",
+  },
 ];
 
 export function Navbar({ is3DMode, onToggle3D, reducedMotion }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string | null>(null);
+
+  useEffect(() => {
+    const sectionIds = NAV_LINKS.map((l) => l.id);
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visible.length > 0) {
+          setActiveSection(visible[0].target.id);
+        } else if (window.scrollY < 240) {
+          setActiveSection(null);
+        }
+      },
+      {
+        rootMargin: "-25% 0px -55% 0px",
+        threshold: [0.1, 0.35, 0.6],
+      }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-white/[0.08] bg-black/75 backdrop-blur-xl">
@@ -45,16 +97,97 @@ export function Navbar({ is3DMode, onToggle3D, reducedMotion }: NavbarProps) {
         </a>
 
         {/* Desktop links */}
-        <div className="hidden md:flex items-center gap-7">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm text-slate-400 transition-colors hover:text-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-sm"
-            >
-              {link.label}
-            </a>
-          ))}
+        <div className="hidden md:flex items-center gap-2.5">
+          {NAV_LINKS.map((link) => {
+            const isActive = activeSection === link.id;
+            return (
+              <MagneticHover
+                key={link.href}
+                strength={12}
+                shimmer
+                glowColor={link.glowColor}
+                className="rounded-full"
+              >
+                <a
+                  href={link.href}
+                  onClick={() => setActiveSection(link.id)}
+                  className={`group relative inline-flex items-center gap-2 overflow-hidden rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+                    isActive
+                      ? "border-white/25 text-white"
+                      : "border-white/[0.08] bg-white/[0.03] text-slate-300 hover:border-white/25 hover:text-white"
+                  }`}
+                >
+                  {/* Active section sliding pill backdrop */}
+                  {isActive && (
+                    <motion.span
+                      layoutId="navbar-active-pill"
+                      transition={
+                        reducedMotion
+                          ? { duration: 0 }
+                          : { type: "spring", stiffness: 380, damping: 30 }
+                      }
+                      aria-hidden="true"
+                      className="absolute inset-0 -z-10 rounded-full"
+                      style={{
+                        background: `linear-gradient(135deg, ${link.tintBg}, rgba(255, 255, 255, 0.04))`,
+                        boxShadow: `inset 0 0 14px ${link.tintBg}`,
+                      }}
+                    />
+                  )}
+
+                  {/* Hover accent gradient wash */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 -z-10 rounded-full opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    style={{
+                      background: `radial-gradient(circle at 50% 100%, ${link.tintBg}, transparent 75%)`,
+                    }}
+                  />
+
+                  {/* Status dot with pulsing halo ring on hover / active */}
+                  <span className="relative flex h-2 w-2 items-center justify-center" aria-hidden="true">
+                    {!reducedMotion && (
+                      <span
+                        className={`absolute inset-0 rounded-full opacity-0 transition-opacity duration-300 group-hover:animate-ping group-hover:opacity-75 ${
+                          isActive ? "animate-ping opacity-60" : ""
+                        }`}
+                        style={{ backgroundColor: link.accent }}
+                      />
+                    )}
+                    <span
+                      className="relative h-1.5 w-1.5 rounded-full transition-transform duration-300 group-hover:scale-125"
+                      style={{
+                        backgroundColor: link.accent,
+                        boxShadow: `0 0 10px ${link.accent}`,
+                      }}
+                    />
+                  </span>
+
+                  {/* Label with subtle neon text glow on hover */}
+                  <span
+                    className="relative transition-all duration-300 group-hover:tracking-[0.01em]"
+                    style={{
+                      textShadow: isActive ? `0 0 12px ${link.glowColor}` : undefined,
+                    }}
+                  >
+                    {link.label}
+                  </span>
+
+                  {/* Bottom neon laser underline */}
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute bottom-0 left-1/2 h-[1.5px] w-3/5 -translate-x-1/2 rounded-full transition-transform duration-300 ${
+                      isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                    }`}
+                    style={{
+                      background: `linear-gradient(90deg, transparent, ${link.accent}, transparent)`,
+                      boxShadow: `0 0 8px ${link.accent}`,
+                    }}
+                  />
+                </a>
+              </MagneticHover>
+            );
+          })}
         </div>
 
         {/* Right actions */}
@@ -146,16 +279,54 @@ export function Navbar({ is3DMode, onToggle3D, reducedMotion }: NavbarProps) {
             className="overflow-hidden border-t border-white/[0.08] bg-black/95 md:hidden"
           >
             <div className="flex flex-col gap-1 px-4 py-3">
-              {NAV_LINKS.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="rounded-lg px-3 py-2.5 text-sm text-slate-300 transition-colors hover:bg-white/[0.05] hover:text-white"
-                >
-                  {link.label}
-                </a>
-              ))}
+              {NAV_LINKS.map((link) => {
+                const isActive = activeSection === link.id;
+                return (
+                  <MagneticHover
+                    key={link.href}
+                    strength={8}
+                    shimmer
+                    glowColor={link.glowColor}
+                    className="w-full rounded-lg"
+                    contentClassName="relative z-[1] flex w-full"
+                  >
+                    <a
+                      href={link.href}
+                      onClick={() => {
+                        setActiveSection(link.id);
+                        setMobileOpen(false);
+                      }}
+                      className={`group relative flex w-full items-center gap-2.5 overflow-hidden rounded-lg border px-3 py-2.5 text-sm transition-all duration-300 ${
+                        isActive
+                          ? "border-white/20 text-white"
+                          : "border-transparent text-slate-300 hover:bg-white/[0.05] hover:text-white"
+                      }`}
+                      style={{
+                        background: isActive ? link.tintBg : undefined,
+                      }}
+                    >
+                      <span className="relative flex h-2 w-2 items-center justify-center" aria-hidden="true">
+                        {!reducedMotion && (
+                          <span
+                            className={`absolute inset-0 rounded-full opacity-0 transition-opacity duration-300 group-hover:animate-ping group-hover:opacity-75 ${
+                              isActive ? "animate-ping opacity-60" : ""
+                            }`}
+                            style={{ backgroundColor: link.accent }}
+                          />
+                        )}
+                        <span
+                          className="relative h-1.5 w-1.5 rounded-full transition-transform duration-300 group-hover:scale-125"
+                          style={{
+                            backgroundColor: link.accent,
+                            boxShadow: `0 0 10px ${link.accent}`,
+                          }}
+                        />
+                      </span>
+                      <span>{link.label}</span>
+                    </a>
+                  </MagneticHover>
+                );
+              })}
               <a
                 href={PROFILE.socials.resume}
                 target="_blank"
